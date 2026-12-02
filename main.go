@@ -2888,3 +2888,27 @@ func findMedianSortedArrays(nums1 []int, nums2 []int) float64 {
 
 	return -1
 }
+
+func characterReplacement(s string, k int) int {
+	var l, r, maxF, res int
+	chTab := make(map[byte]int)
+
+	for r < len(s) {
+		chTab[s[r]]++
+		maxF = max(maxF, chTab[s[r]])
+
+		winLen := r - l + 1
+
+		if winLen-maxF > k {
+			chTab[s[l]]--
+			l++
+			winLen = r - l + 1
+		}
+
+		res = max(res, winLen)
+		r++
+
+	}
+
+	return res
+}

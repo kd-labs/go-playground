@@ -2692,3 +2692,30 @@ func TestFindMedianSortedArrays(t *testing.T) {
 		})
 	}
 }
+
+func TestCharacterReplacements(t *testing.T) {
+	testCases := []struct {
+		desc string
+		s    string
+		k    int
+		want int
+	}{
+		{
+			desc: "TC1: it should return max length of 4",
+			s:    "ABAB",
+			k:    2,
+			want: 4,
+		}, {
+			desc: "TC2: it should return max length of 4",
+			s:    "AABABBA",
+			k:    1,
+			want: 4,
+		},
+	}
+	for _, tC := range testCases {
+		t.Run(tC.desc, func(t *testing.T) {
+			got := characterReplacement(tC.s, tC.k)
+			require.Equal(t, tC.want, got)
+		})
+	}
+}
